@@ -1,0 +1,47 @@
+services:
+  n8n: &service-n8n
+    container_name: n8n
+    restart: unless-stopped
+    image: n8nio/n8n:1.108.2
+    networks: ['self-hosted-faq-agent']
+    ports:
+      - 5679:5678
+    volumes:
+      - n8n_storage:/home/node/.n8n
+      - ./shared:/data/shared
+      - ./n8n/backup:/backup
+    environment:
+      - N8N_DIAGNOSTICS_ENABLED=false
+      - N8N_PERSONALIZATION_ENABLED=false
+      - N8N_BASIC_AUTH_ACTIVE=true
+      - N8N_BASIC_AUTH_USER=admin
+      - N8N_BASIC_AUTH_PASSWORD=admin
+      - N8N_SECURE_COOKIE=false
+
+  n8n-import:
+    <<: *service-n8n
+    container_name: n8n-import
+    ports: []  
+    entrypoint: /bin/sh
+    command:
+      - "-c"
+      - "n8n import:credentials --separate --input=/backup/credentials && n8n import:workflow --separate --input=/backup/workflows"
+    volumes:
+      - ./n8n/backup:/backup  
+
+  ollama:
+    container_name: ollama
+    restart: unless-stopped
+    image: ollama/ollama:latest
+    networks: ['self-hosted-faq-agent']
+    volumes:
+      - ollama_storage:/root/.ollama
+    ports:
+      - 11434:11434
+
+volumes:
+  n8n_storage:
+  ollama_storage:
+
+networks:
+  self-hosted-faq-agent:
