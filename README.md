@@ -1,0 +1,3 @@
+Fit4KI Themenmodul 3: Praktische Methoden für selbst gehostete KI-Systeme
+
+Dieses umfassende Tutorial bietet eine Anleitung zum Aufbau und Betrieb von KI-Systemen auf der eigenen Infrastruktur, um die vollständige Kontrolle über Daten, Kosten und Funktionen zu behalten. Es behandelt die Grundlagen des Selbst-Hostings, stellt verfügbare europäische und internationale KI-Modelle vor und vergleicht verschiedene Hosting-Optionen wie BYOC, Container-Lösungen und Bare-Metal. Der praktische Teil führt detailliert durch die lokale und Cloud-Einrichtung (am Beispiel von Hetzner) eines eigenen FAQ-Support-Bots.
